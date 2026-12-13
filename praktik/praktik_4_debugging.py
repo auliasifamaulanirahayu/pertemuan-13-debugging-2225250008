@@ -30,7 +30,7 @@ if __name__ == "__main__":
     print("Status 60:", status(60))
     print("Tertinggi:", nilai_tertinggi(nilai))
     
-print("\n--- JALANKAN TEST CASE AUTOMATION ---") 
+    print("\n--- JALANKAN TEST CASE AUTOMATION ---") 
     tests = [
         ("T1", "rata-rata", [80, 60, 90, 70], 75.0, hitung_rata_rata([80, 60, 90, 70])),
         ("T2", "rata-rata", [100, 80], 90.0, hitung_rata_rata([100, 80])),
@@ -43,7 +43,7 @@ print("\n--- JALANKAN TEST CASE AUTOMATION ---")
     for id_test, target, inp, expected, actual in tests:
         pass_fail = "PASS" if actual == expected else "FAIL"
         print(f"[{pass_fail}] {id_test} ({target}) - Input: {inp} | Expected: {expected} | Actual: {actual}")
-print()
+    print()
     print("--- TEST INPUT TIDAK VALID ---")
     try:
         hitung_rata_rata([80, "90", 70])
