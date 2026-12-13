@@ -66,6 +66,91 @@ Program awal mengalami beberapa *logical error* (bug logika) dan penanganan edge
 | T6 | rata-rata (kosong) | `[]` | 0 | 0 | PASS |
 
 ---
+## Program yang Diuji
+
+Fungsi yang diuji adalah operasi statistik pada list nilai, yaitu rata-rata dan nilai tertinggi. Operasi ini sama dengan yang dipakai pada program Bagian 01 (Pertemuan 09, list).
+
+## Test Case Tambahan (Input Tidak Valid)
+
+| ID | Target | Input | Expected | Actual | Status |
+|----|--------|-------|----------|--------|--------|
+| T7 | rata-rata (data bukan angka) | `[80, "90", 70]` | TypeError | TypeError | PASS |
+
+## Tracing: `nilai_tertinggi([80, 60, 90, 70])`
+
+Versi sesudah perbaikan (`tertinggi = nilai[0]`, operator `>`):
+
+| Langkah | x | Kondisi `x > tertinggi` | tertinggi |
+|---------|---|-------------------------|-----------|
+| awal | - | - | 80 |
+| 1 | 60 | 60 > 80 = False | 80 |
+| 2 | 90 | 90 > 80 = True | 90 |
+| 3 | 70 | 70 > 90 = False | 90 |
+
+Hasil akhir: **90**.
+
+Versi sebelum perbaikan (`tertinggi = 0`, operator `<`):
+
+| Langkah | x | Kondisi `x < tertinggi` | tertinggi |
+|---------|---|-------------------------|-----------|
+| awal | - | - | 0 |
+| 1 | 80 | 80 < 0 = False | 0 |
+| 2 | 60 | 60 < 0 = False | 0 |
+| 3 | 90 | 90 < 0 = False | 0 |
+| 4 | 70 | 70 < 0 = False | 0 |
+
+Hasil akhir: **0** (salah). Nilai tidak pernah berubah karena kondisi tidak pernah terpenuhi.
+
+## Potongan Kode Sebelum dan Sesudah Perbaikan
+
+**Bug 01: pembagi konstan**
+```python
+# Sebelum
+def hitung_rata_rata(nilai):
+    return sum(nilai) / 5
+
+# Sesudah
+def hitung_rata_rata(nilai):
+    if not nilai:
+        return 0.0
+    return sum(nilai) / len(nilai)
+```
+
+**Bug 02: batas kelulusan**
+```python
+# Sebelum
+def status(nilai):
+    if nilai > 60:
+        return "Lulus"
+    return "Tidak lulus"
+
+# Sesudah
+def status(nilai):
+    if nilai >= 60:
+        return "Lulus"
+    return "Tidak lulus"
+```
+
+**Bug 03: nilai tertinggi**
+```python
+# Sebelum
+def nilai_tertinggi(nilai):
+    tertinggi = 0
+    for x in nilai:
+        if x < tertinggi:
+            tertinggi = x
+    return tertinggi
+
+# Sesudah
+def nilai_tertinggi(nilai):
+    if not nilai:
+        return None
+    tertinggi = nilai[0]
+    for x in nilai[1:]:
+        if x > tertinggi:
+            tertinggi = x
+    return tertinggi
+```
 
 ## Cara Menjalankan
 
